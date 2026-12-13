@@ -8,15 +8,10 @@ Thumbs.db
 *~
 
 /inventree-data/
-compose.override.yaml
+# Archivos de configuración locales
 .env
-Caddyfile
+compose.override.yaml
 
 # Logs y temporales locales
 *.log
 *.tmp
-
-.env
-Caddyfile
-compose.override.yaml
-inventree-data/

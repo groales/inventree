@@ -16,24 +16,16 @@ Ejecuta los comandos desde este directorio, donde está `compose.yaml`.
 
    ```sh
    cp .env.example .env
-   cp Caddyfile.example Caddyfile
+   cp compose.override.example.yaml compose.override.yaml # si publicas detrás de proxy
    ```
 
-   En PowerShell puedes usar `Copy-Item .env.example .env` y `Copy-Item Caddyfile.example Caddyfile`.
+   En PowerShell puedes usar `Copy-Item .env.example .env` y `Copy-Item compose.override.example.yaml compose.override.yaml`.
 
 2. Edita `.env` antes de iniciar el despliegue:
-   - Cambia `INVENTREE_DB_USER` y `INVENTREE_DB_PASSWORD` por credenciales propias y robustas. Son credenciales de PostgreSQL, no las del usuario de InvenTree.
+   - Cambia `INVENTREE_DB_PASSWORD` por credenciales propias y robustas. Son credenciales de PostgreSQL, no las del usuario de InvenTree.
    - Configura `INVENTREE_SITE_URL` con la URL que utilizarán los usuarios. Para acceso local, el ejemplo usa `http://localhost`; para acceso desde la red, indica el nombre DNS o la dirección del servidor.
    - Revisa `INVENTREE_EXT_VOLUME`. Por defecto es `./inventree-data`, un directorio persistente junto al proyecto.
-   - Ajusta `INVENTREE_HTTP_PORT` o `INVENTREE_HTTPS_PORT` solo si los puertos predeterminados están ocupados. Si cambias el puerto HTTP, incluye el puerto en `INVENTREE_SITE_URL`.
 
-   No guardes credenciales reales en el repositorio. `.env` y `Caddyfile` están excluidos por `.gitignore`; conserva esa exclusión.
-
-3. Comprueba que Compose puede interpretar la configuración:
-
-   ```sh
-   docker compose config
-   ```
 
 ## Inicialización y arranque
 
@@ -118,4 +110,3 @@ También puedes sustituir `inventree-server` por `inventree-db`, `inventree-cach
 - [Introducción a Docker para InvenTree](https://docs.inventree.org/en/stable/start/docker/)
 - [Configuración de InvenTree](https://docs.inventree.org/en/stable/start/config/)
 - [Copias de seguridad de InvenTree](https://docs.inventree.org/en/stable/start/backup/)
-- [Actualización desde versiones anteriores a 1.0.0](https://docs.inventree.org/en/stable/start/migrate/#updating-from-pre-100)

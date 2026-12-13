@@ -1,0 +1,11 @@
+services:
+  inventree-proxy:
+    ports: !reset []
+    networks:
+      - proxy
+      - default
+
+networks:
+  default:
+  proxy:
+    external: true

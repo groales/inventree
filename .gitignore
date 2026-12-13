@@ -1,0 +1,22 @@
+# Archivos del sistema u ocultos
+.DS_Store
+Thumbs.db
+/.vscode/
+/.idea/
+*.swp
+*.swo
+*~
+
+/inventree-data/
+compose.override.yaml
+.env
+Caddyfile
+
+# Logs y temporales locales
+*.log
+*.tmp
+
+.env
+Caddyfile
+compose.override.yaml
+inventree-data/
